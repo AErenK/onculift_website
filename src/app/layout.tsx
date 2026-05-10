@@ -3,6 +3,7 @@ import { Montserrat } from 'next/font/google'
 import './globals.css'
 import { siteData } from '@/config/siteData'
 import Preloader from '@/components/Preloader'
+import { Analytics } from '@vercel/analytics/next'
 
 const montserrat = Montserrat({ subsets: ['latin'], display: 'swap' })
 
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className={`${montserrat.className} bg-[#0a0a0a] text-[#e5e7eb] antialiased selection:bg-[#D4AF37]/30 selection:text-white`}>
         <Preloader />
         {children}
+        <Analytics />
       </body>
     </html>
   )
